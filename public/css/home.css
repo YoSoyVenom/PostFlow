@@ -118,7 +118,7 @@ body {
 
 /* Efecto opcional al pasar el mouse */
 .encabezado__busqueda::-webkit-search-cancel-button:hover {
-  opacity: 0.7;
+    opacity: 0.7;
 }
 
 /* DESKTOP HEADER STYLES */
