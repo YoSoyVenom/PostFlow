@@ -4,22 +4,25 @@ const { getDataProfile } = require("../services/userService");
 
 // Función que carga el nombre de usuario.
 async function loadUserData(req, res) {
-    // Obtiene el id de los parámetros.
-    const id = req.user.id;
+    try {
+        const id = req.user.id;
 
-    // Obtiene el usuario de la base de datos.
-    const user = await findUserById(id);
+        // Obtiene el usuario de la base de datos.
+        const user = await findUserById(id);
 
-    if (!user) {
-        // Si el usuario no existe arroja un código de estado 401.
-        return res.status(401).json({message: "INVALID_CREDENTIAL"});
+        // Si el usuario no existe
+        if (!user) {
+            return res.status(401).json({message: "INVALID_CREDENTIAL"});
+        }
+    
+        return res.status(200).json({
+            userId: user.user_id,
+            username: user.username
+        });
+
+    } catch (error) {
+        res.status(500).json(error.message);
     }
-
-    // Responde al Front con el nombre de usuario.
-    return res.status(200).json({
-        userId: user.user_id,
-        username: user.username
-    });
 }
 
 // Función que obtiene los datos de perfil.
