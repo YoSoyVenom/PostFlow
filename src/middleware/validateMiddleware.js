@@ -1,15 +1,18 @@
+// Importar manejo de errores con zod
 const { ZodError } = require("zod");
 
+// Función que valida que los datos de usuario sean correctos
 const validateMiddleware = (schema) => (req, res, next) => {
 
     try {
-        console.log(req.body)
+        // Llamado al schema de Zod
         schema.parse({
             body: req.body
         });
 
         next();
     } catch (error) {
+        // Valida que el error sea por el esquema Zod
         if (error instanceof ZodError) {
             const errorMessages = error.issues.map((err) => {
                 return {
