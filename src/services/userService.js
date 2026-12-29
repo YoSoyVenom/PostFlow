@@ -1,7 +1,6 @@
 const pool = require("../config/db_config");
 
-//Funciones de Búsqueda.
-
+// Función que encuentra un usario a partir de su email
 async function findUserByEmail (email) {
     const query = `
         SELECT user_id, password_hash 
@@ -16,6 +15,7 @@ async function findUserByEmail (email) {
     return result.rows[0];
 }
 
+// Función que encuentra un usuario a partir de su id
 async function findUserById(id) {
     const query = `
         SELECT username, user_id FROM users 
@@ -29,8 +29,7 @@ async function findUserById(id) {
     return result.rows[0];
 }
 
-// Funciones de Registro.
-
+// Función que crea un usuario
 async function createUser(userData) {
     const query = `
         INSERT INTO users (username, email, password_hash, bio) 
@@ -50,21 +49,18 @@ async function createUser(userData) {
 
 // Función que obtiene los datos del perfil de la base de datos.
 async function getDataProfile(userId) {
-    // Query para obtener los datos de la base de datos.
     const query = `
         SELECT username, email, bio FROM users 
         WHERE user_id = $1;
     `;
-    // Resultados de la base de datos.
+    
     const result = await pool.query(query, [userId]);
-
     // Retorna las filas obtenidas de la base de datos.
     return result.rows;
 }
 
 // Función que obtiene las recomendaciones.
 async function getRecommendations(userId) {
-    // Query para la DB.
     const query = `
         SELECT 
             u.user_id,

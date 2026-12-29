@@ -1,5 +1,6 @@
 const pool = require("../config/db_config");
 
+// Función que crea una publicación
 function createPost(userId, content) {
     const query = `
         INSERT INTO posts (user_id, content_text)
@@ -9,6 +10,7 @@ function createPost(userId, content) {
     return pool.query(query, [userId, content]);
 }
 
+// Función que obtiene las publicaciones
 async function getPosts(userId) {
     const query = `
         SELECT 
@@ -56,6 +58,7 @@ async function deletePost(userId, postId) {
     return result.rowCount > 0;
 }
 
+// Función que obtiene el contenido de una publicación
 async function getContentPost(postId) {
     const query = `
         SELECT content_text FROM posts
@@ -67,6 +70,7 @@ async function getContentPost(postId) {
     return result.rows[0].content_text;
 }
 
+// Función que obtiene un post
 async function getPost(userId, postId) {
     const query = `
         SELECT 
@@ -96,12 +100,12 @@ async function getPost(userId, postId) {
 
     const result = await pool.query(query, [userId, postId]);
 
+    // Devuelve el post
     return result.rows[0];
 }
 
-// Función que obtiene los posts del usuario.
+// Función que obtiene los posts del usuario
 async function getProfilePosts(userId, profileUserId) {
-    // Query para obtener los posts de la base de datos.
     const query = `
         SELECT 
             posts.post_id,
@@ -132,16 +136,14 @@ async function getProfilePosts(userId, profileUserId) {
         ORDER BY posts.created_at DESC;
     `;
 
-    // Resultado de realizar la query.
     const result = await pool.query(query, [userId, profileUserId]);
 
-    // Retorna los posts.
+    // Retorna los posts
     return result.rows;
 }
 
-// Service que obtiene las tendencias.
+// Service que obtiene las tendencias
 async function getTrendingPosts() {
-    // Query para la DB.
     const query = `
         SELECT
             posts.post_id,
@@ -161,13 +163,12 @@ async function getTrendingPosts() {
 
     const result = await pool.query(query);
 
-    // Tendencias.
+    // Tendencias
     return result.rows;
 }
 
-// Función que busca las coincidencias de la búsqueda.
+// Función que busca las coincidencias de la búsqueda
 async function searchPosts(searchText, userId) {
-    // Query para la DB.
     const query = `
         SELECT
             posts.post_id,
@@ -200,10 +201,9 @@ async function searchPosts(searchText, userId) {
         ORDER BY posts.created_at DESC;
     `;
 
-    // Consulta a la DB.
     const result = await pool.query(query, [searchText, userId]);
 
-    // Retorna lo obtenido.
+    // Retorna lo obtenido de la búsqueda
     return result.rows;
 }
 

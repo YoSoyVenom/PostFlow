@@ -1,5 +1,6 @@
 const pool = require("../config/db_config");
 
+// Función que crea un refresh token en la base de datos
 async function createRefreshToken(user_id, refresh_token) {
     const QUERY = `
         INSERT INTO refresh_tokens (user_id, refresh_token)
@@ -12,6 +13,7 @@ async function createRefreshToken(user_id, refresh_token) {
     return result.rows[0].refresh_token_id;
 }
 
+// Función que elimina el refresh token de la base de datos
 async function deleteCurrentRefreshToken(refresh_token) {
     const query = `
         DELETE FROM refresh_tokens
@@ -23,6 +25,7 @@ async function deleteCurrentRefreshToken(refresh_token) {
     return result.rowCount;
 }
 
+// Función que elimina un refresh token expirado
 async function deleteExpiredRefreshTokens() {
     const query = `
         DELETE FROM refresh_tokens
@@ -31,6 +34,7 @@ async function deleteExpiredRefreshTokens() {
     await pool.query(query);
 }
 
+// Función que encuentra un refresh token en la base de datos
 async function findRefreshToken(refresh_token) {
     const query = `
         SELECT refresh_token FROM refresh_tokens

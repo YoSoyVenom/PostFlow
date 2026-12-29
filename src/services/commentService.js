@@ -1,5 +1,6 @@
 const pool = require("../config/db_config");
 
+// Función que obtiene los comentarios que tiene una publicación
 async function getComments(userId, postId) {
     const query = `
         SELECT 
@@ -34,18 +35,22 @@ async function getComments(userId, postId) {
 
     const result = await pool.query(query, [userId, postId]);
 
+    // Devuelve los datos obtenidos
     return result.rows;
 }
 
+// Función que crea un comentario
 async function createComment(userId, postId, content, parentCommentId) {
     const query = `
         INSERT INTO comments (user_id, post_id, content, parent_comment_id) 
         VALUES ($1, $2, $3, $4);
     `;
 
+    // Devuelve el objeto obtenido tras la query
     return await pool.query(query, [userId, postId, content, parentCommentId]);
 }
 
+// Función que elimina un comentario
 async function deleteComment(commentId, userId) {
     const query = `
         DELETE FROM comments 
@@ -54,9 +59,11 @@ async function deleteComment(commentId, userId) {
 
     const result = await pool.query(query, [commentId, userId]);
 
+    // Valor booleano (true si el comentario se eliminó o false si no es así)
     return result.rowCount > 0;
 }
 
+// Función que obtiene las respuestas a un comentario
 async function getAnswers(commentId, userId) {
     const query = `
         SELECT 
@@ -90,6 +97,7 @@ async function getAnswers(commentId, userId) {
 
     const result = await pool.query(query, [commentId, userId]);
 
+    // Devuelve los datos obtenidos
     return result.rows;
 }
 

@@ -1,5 +1,6 @@
 const { z } = require("zod"); 
 
+// Esquema para validar los datos de registro
 const validateDataRegister = z.object({
     body: z.object({
         username: z
@@ -36,6 +37,7 @@ const validateDataRegister = z.object({
     })
 });
 
+// Esquema para validar los datos de inicio de sesión
 const validateDataLogin = z.strictObject({
     body: z.object({
         email: z
@@ -48,6 +50,7 @@ const validateDataLogin = z.strictObject({
     })
 });
 
+// Esquema para validar los datos de una publicación
 const validatePost = z.strictObject({
     body: z.object({
         content: z
@@ -58,6 +61,7 @@ const validatePost = z.strictObject({
     })
 });
 
+// Esquema para validar los datos de un comentario
 const validateComment = z.strictObject({
     body: z.object({
         postId: z
