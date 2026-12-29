@@ -28,7 +28,7 @@ app.use(
 );
 app.use("/css", express.static(path.join(__dirname, "..", "public", "css")));
 app.use("/js", express.static(path.join(__dirname, "..", "public", "js")));
-app.use("/imagenes", express.static(path.join(__dirname, "..", "public", "imagenes")));
+app.use("/assets", express.static(path.join(__dirname, "..", "public", "assets")));
 
 // LOGIN
 app.use("/login", loginRouter);
