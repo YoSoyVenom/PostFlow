@@ -2,8 +2,8 @@ const express = require("express");
 const registerRouter = express.Router();
 const { validateDataRegister } = require("../schemas/schemas");
 const { validateMiddleware } = require("../middleware/validateMiddleware");
-const { loadRegister } = require("../controllers/pagesController")
-const { registerController } = require("../controllers/authController");
+const { loadRegister } = require("../controller/pagesController")
+const { registerController } = require("../controller/authController");
 
 // Ruta para cargar la página de register
 registerRouter.get("/", loadRegister);

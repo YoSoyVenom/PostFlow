@@ -1,7 +1,7 @@
 const express = require("express");
 const homeRouter = express.Router();
-const { loadHome } = require("../controllers/pagesController");
-const { loadUserData, getRecommendationsController } = require("../controllers/userController")
+const { loadHome } = require("../controller/pagesController");
+const { loadUserData, getRecommendationsController } = require("../controller/userController")
 const { requireAuth } = require("../middleware/authMiddleware");
 
 // Cargar la página home

@@ -1,9 +1,9 @@
 // Importación de modulos y funciones necesarias.
 const express = require("express");
-const { loadProfile } = require("../controllers/pagesController");
+const { loadProfile } = require("../controller/pagesController");
 // Importación de archivos Controller.
-const { loadDataProfile } = require("../controllers/userController");
-const { loadPostsProfile } = require("../controllers/postController");
+const { loadDataProfile } = require("../controller/userController");
+const { loadPostsProfile } = require("../controller/postController");
 // Importación middleware de validación.
 const { requireAuth } = require("../middleware/authMiddleware");
 // Creación del router.

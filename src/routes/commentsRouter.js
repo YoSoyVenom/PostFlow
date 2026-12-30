@@ -2,7 +2,7 @@ const express = require("express");
 const { requireAuth } = require("../middleware/authMiddleware");
 const { validateMiddleware } = require("../middleware/validateMiddleware");
 const { validateComment } = require("../schemas/schemas")
-const { getCommentsController, toggleCommentLikeController, createCommentController, deleteCommentController, getAnswersController } = require("../controllers/commentController");
+const { getCommentsController, toggleCommentLikeController, createCommentController, deleteCommentController, getAnswersController } = require("../controller/commentController");
 const commentsRouter = express.Router();
 
 // OBTENER COMENTARIOS.

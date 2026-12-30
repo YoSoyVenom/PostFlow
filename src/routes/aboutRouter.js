@@ -1,5 +1,5 @@
 const express = require("express");
-const { getAbout } = require("../controllers/pagesController");
+const { getAbout } = require("../controller/pagesController");
 const aboutRouter = express.Router();
 
 // Ruta para cargar la página about us

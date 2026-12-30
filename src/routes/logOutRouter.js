@@ -1,5 +1,5 @@
 const express = require("express");
-const { logOutController } = require("../controllers/authController");
+const { logOutController } = require("../controller/authController");
 const logOutRouter = express.Router();
 
 // Ruta para cerrar sesión
