@@ -1,7 +1,7 @@
 // Importar funciones de likesService.js
-const { findLike, deleteLike, createLike } = require("../services/likesService");
+const { findLike, deleteLike, createLike } = require("../service/likesService");
 // Importar funciones de postsService.js
-const { createPost, getPosts, deletePost, getContentPost, getPost, getProfilePosts, getTrendingPosts, searchPosts } = require("../services/postsService");
+const { createPost, getPosts, deletePost, getContentPost, getPost, getProfilePosts, getTrendingPosts, searchPosts } = require("../service/postsService");
 
 // Función que maneja la creación de publicaciones
 async function createPostController(req, res) {

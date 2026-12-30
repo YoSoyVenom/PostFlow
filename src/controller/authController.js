@@ -1,7 +1,7 @@
 // Importar funciones de userService.js
-const { findUserByEmail, createUser, findUserById } = require("../services/userService");
+const { findUserByEmail, createUser, findUserById } = require("../service/userService");
 // Importar funciones de refreshTokenService.js
-const { createRefreshToken, deleteCurrentRefreshToken, findRefreshToken } = require("../services/refreshTokenService");
+const { createRefreshToken, deleteCurrentRefreshToken, findRefreshToken } = require("../service/refreshTokenService");
 // Importar variables de entorno.
 const { ACCESS_SECRET_KEY, REFRESH_SECRET_KEY } = require("../config/jwt");
 // Importar librerias

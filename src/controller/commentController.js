@@ -1,7 +1,7 @@
 // Importar funciones service para los likes a los comentarios
-const { findCommentLike, createCommentLike, deleteCommentLike } = require("../services/commentLikeService");
+const { findCommentLike, createCommentLike, deleteCommentLike } = require("../service/commentLikeService");
 // Importar funciones service para los comentarios
-const { getComments, createComment, deleteComment, getAnswers } = require("../services/commentService");
+const { getComments, createComment, deleteComment, getAnswers } = require("../service/commentService");
 
 // Función que obtiene los comentarios de un post
 async function getCommentsController(req, res) {
