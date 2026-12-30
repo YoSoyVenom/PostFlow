@@ -51,3 +51,67 @@ Users can securely authenticate using JWT with Refresh Token Rotation.
 ![Desktop](README-assets/Mobile/Register_Mobile.png)
 
 Users can register securely. Input is validated with Zod, and authentication is handled using JWT and Refresh Token Rotation.
+
+## Features
+
+- User registration and login.
+- JWT authentication.
+- Refresh Token Rotation.
+- Create and delete your own posts.
+- Like system.
+- Share posts.
+- Comments and replies.
+- Trending posts.
+- User recommendations.
+- Post search.
+- User profiles.
+
+## Technologies
+
+### Backend
+
+- Node.js
+- Express
+- PostgreSQL
+- JWT
+- bcrypt
+- Zod
+- Cron Jobs
+- Node Postgres
+- Rate limit
+- Helmet
+- Cookie Parser
+
+### Frontend
+
+- HTML
+- CSS
+- JavaScript
+
+### Tools
+
+- Git
+- GitHub
+- pgAdmin
+
+## Architecture
+
+The project follows a layered architecture, where each layer has a single responsibility:
+
+- Router
+- Controller
+- Service
+- Middleware
+- Database
+
+In addition, the project includes the following supporting modules:
+
+- Schemas
+- Config
+- Cron Jobs
+
+**Schemas** contain the input validation logic implemented with Zod.
+
+**Config** contains the database connection (PostgreSQL pool) and JWT configuration.
+
+**Cron Jobs** contains scheduled tasks, such as cleaning up expired refresh tokens.
