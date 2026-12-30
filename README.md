@@ -58,7 +58,7 @@ Users can register securely. Input is validated with Zod, and authentication is 
 - JWT authentication.
 - Refresh Token Rotation.
 - Create and delete your own posts.
-- Like system.
+- Likes system.
 - Share posts.
 - Comments and replies.
 - Trending posts.
