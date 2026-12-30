@@ -26,17 +26,17 @@ body {
 }
 
 .main__title {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
 }
 
 .main__mail {
     color: var(--boton-principal-mobile);
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-sg);
 }
 
 .main__mybio {
     color: var(--color-texto);
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-sg);
     font-family: cursive, sans-serif;
     margin-bottom: 25px;
     max-width: 70%;
@@ -51,5 +51,5 @@ body {
 }
 
 .main__subtitle {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-md);
 }
