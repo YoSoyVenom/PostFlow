@@ -115,3 +115,63 @@ In addition, the project includes the following supporting modules:
 **Config** contains the database connection (PostgreSQL pool) and JWT configuration.
 
 **Cron Jobs** contains scheduled tasks, such as cleaning up expired refresh tokens.
+
+## Installation
+
+### Requirements
+
+Before installing PostFlow, make sure you have the following software installed:
+
+- Node.js (v24 or later)
+- PostgreSQL (v18 or later)
+- Git
+- pgAdmin 4 (recommended)
+
+### Clone the repository
+
+Clone the repository using the following command:
+
+```bash
+git clone https://github.com/YoSoyVenom/PostFlow.git
+cd PostFlow
+```
+
+Open the project in your preferred code editor.
+
+### Install dependencies
+
+Install all project dependencies by running:
+
+```bash
+npm install
+```
+
+### Environment variables
+
+Create a `.env` file in the project's root directory and add the following environment variables:
+
+- **ACCESS_SECRET_KEY** – Secret key used to sign access tokens.
+- **REFRESH_SECRET_KEY** – Secret key used to sign refresh tokens.
+- **DB_PASSWORD** – Your PostgreSQL database password.
+
+An example `.env` file is included below. 
+
+Copy .env.example to a new file named .env and replace the example values with your own configuration.
+
+### Database
+
+Create a PostgreSQL database and execute the `schema.sql` script using pgAdmin 4 (or any PostgreSQL client). This will create all the tables required to run PostFlow.
+
+### Run the application
+
+Start the development server with:
+
+```bash
+npm run dev
+```
+
+or, if you use the production script:
+
+```bash
+npm start
+```
