@@ -116,6 +116,19 @@ In addition, the project includes the following supporting modules:
 
 **Cron Jobs** contains scheduled tasks, such as cleaning up expired refresh tokens.
 
+## Database Structure
+
+PostFlow uses PostgreSQL as its relational database. The main entities are:
+
+- **Users:** Stores user account information and profile data.
+- **Posts:** Stores publications created by users.
+- **Likes:** Handles interactions between users and posts.
+- **Comments:** Stores comments and replies on posts.
+- **Comment Likes:** Manages likes on comments.
+- **Refresh Tokens:** Stores refresh tokens for session management.
+
+The database uses relationships between these entities to maintain data consistency and enforce ownership rules.
+
 ## Installation
 
 ### Requirements
