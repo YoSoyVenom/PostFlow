@@ -188,3 +188,20 @@ or, if you use the production script:
 ```bash
 npm start
 ```
+
+## Authentication Flow
+
+PostFlow uses JWT to manage user sessions with an `access_token` and a `refresh_token`.
+
+- **access_token** - This token is used to access protected resources and retrieve user information. It has a lifespan of 15 minutes.
+- **refresh_token** - This token is used to generate a new access token when it expires. It is stored in the database to implement Refresh Token Rotation and has a lifespan of 7 days.
+
+Both tokens are stored as HTTP-only cookies using `cookie-parser`.
+
+When a refresh token is used, PostFlow generates a new access token and refresh token. The old refresh token is removed from the database and replaced with the new one.
+
+To prevent the use of invalid refresh tokens, the token received from the user is compared with the stored token in the database.
+
+Expired refresh tokens are automatically removed through scheduled Cron Jobs.
+
+Refresh Token Rotation improves security by invalidating previously used refresh tokens and reducing the risk of token reuse.
