@@ -205,3 +205,21 @@ To prevent the use of invalid refresh tokens, the token received from the user i
 Expired refresh tokens are automatically removed through scheduled Cron Jobs.
 
 Refresh Token Rotation improves security by invalidating previously used refresh tokens and reducing the risk of token reuse.
+
+## Future Improvements
+
+- Password recovery.
+- Image uploads.
+- User search.
+- Navigate to user profiles from posts.
+- Post editing.
+
+## Author
+
+Sebastián Guevara
+
+Full Stack Developer passionate about building web applications and learning new technologies.
+
+LinkedIn: https://www.linkedin.com/in/sebastian-guevara-828069260
+
+GitHub: https://github.com/YoSoyVenom
