@@ -220,6 +220,6 @@ Sebastián Guevara
 
 Full Stack Developer passionate about building web applications and learning new technologies.
 
-LinkedIn: https://www.linkedin.com/in/sebastian-guevara-828069260
+LinkedIn: https://www.linkedin.com/in/sebastian-guevara-dev/
 
 GitHub: https://github.com/YoSoyVenom
